@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <meta name="description" content="Track your 2027 savings challenge with 365 boxes, PKR amounts, and USDT conversions." />
+
+  <title>2027 | New Phone Savings Challenge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+
+    <!-- Main header -->
+    <header class="hero">
+      <div class="eyebrow">2027 SAVINGS CHALLENGE</div>
+
+      <h1>New Phone <span>Fund</span></h1>
+
+      <p class="subtitle">
+        Start at PKR 2.50 and increase by PKR 2.50 per box.
+        Each amount is converted to USDT at a fixed rate of
+        1 USDT = PKR 290, rounded up to 2 decimal places.
+      </p>
+
+      <div class="goal-row">
+        <div>
+          <span class="muted">USDT TARGET</span>
+          <strong id="targetAmount">
+            575.82 <small>USDT</small>
+          </strong>
+        </div>
+
+        <div class="goal-side">
+          <span class="muted">SAVED SO FAR</span>
+          <strong id="savedAmount">0.00 USDT</strong>
+        </div>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Savings progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="progressTrack"
+      >
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-meta">
+        <span id="progressPercent">0% saved</span>
+        <span id="boxCount">0 / 365 boxes</span>
+      </div>
+    </header>
+
+    <!-- Statistics -->
+    <section class="stats" aria-label="Savings statistics">
+      <article class="stat-card">
+        <span>Remaining</span>
+        <strong id="remainingAmount">575.82 USDT</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Total in PKR</span>
+        <strong id="pkrTotal">166,987.50 PKR</strong>
+      </article>
+
+      <article class="stat-card">
+        <span>Conversion rate</span>
+        <strong>290 PKR / USDT</strong>
+      </article>
+    </section>
+
+    <!-- Search and filters -->
+    <section class="controls">
+      <div>
+        <h2>Your savings boxes</h2>
+        <p>
+          Choose any box to mark it saved.
+          Each box shows its PKR amount and USDT equivalent.
+        </p>
+      </div>
+
+      <div class="control-actions">
+        <input
+          id="searchBox"
+          type="search"
+          placeholder="Find box number..."
+          aria-label="Find box number"
+          inputmode="numeric"
+        />
+
+        <select id="filterBoxes" aria-label="Filter savings boxes">
+          <option value="all">All boxes</option>
+          <option value="pending">Not saved</option>
+          <option value="saved">Saved</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Legend -->
+    <section class="legend" aria-label="Box status legend">
+      <span>
+        <i class="dot pending-dot" aria-hidden="true"></i>
+        Not saved
+      </span>
+
+      <span>
+        <i class="dot saved-dot" aria-hidden="true"></i>
+        Saved
+      </span>
+
+      <span class="hint">
+        365 boxes · PKR 166,987.50 total · 290 PKR/USDT
+      </span>
+    </section>
+
+    <!-- JavaScript creates all 365 boxes here -->
+    <section
+      id="boxGrid"
+      class="box-grid"
+      aria-label="365 savings boxes"
+    ></section>
+
+    <!-- Footer -->
+    <footer>
+      <div>
+        <strong id="finishTitle">
+          One box at a time. You've got this!
+        </strong>
+
+        <p id="finishMessage">
+          Your new phone fund starts with the first save.
+        </p>
+      </div>
+
+      <button
+        id="resetBtn"
+        class="reset-btn"
+        type="button"
+      >
+        Reset progress
+      </button>
+    </footer>
+
+    <p class="storage-note">
+      Progress is saved in this browser on this device.
+      The exchange rate is fixed and is not live.
+      Individual box amounts are rounded up to 2 decimal places.
+    </p>
+  </main>
+
+  <!-- Save confirmation dialog -->
+  <dialog id="saveDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" id="saveForm">
+      <button
+        class="close-dialog"
+        type="button"
+        id="closeSaveDialog"
+        aria-label="Close dialog"
+      >×</button>
+
+      <span class="modal-kicker">SAVINGS BOX</span>
+
+      <h2 id="dialogTitle">Box #1</h2>
+
+      <p class="modal-description">
+        Save this amount, then mark the box complete.
+      </p>
+
+      <div class="modal-amount" id="dialogAmount">
+        0.01 USDT
+      </div>
+
+      <p id="dialogPkrAmount" class="modal-description">
+        PKR 2.50
+      </p>
+
+      <label class="confirm-check">
+        <input id="confirmSaved" type="checkbox" />
+        I've saved this amount.
+      </label>
+
+      <div class="dialog-actions">
+        <button
+          class="secondary-btn"
+          type="button"
+          id="cancelSaveBtn"
+        >
+          Cancel
+        </button>
+
+        <button
+          id="confirmBtn"
+          class="primary-btn"
+          type="submit"
+          value="confirm"
+          disabled
+        >
+          Mark as saved
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reset confirmation dialog -->
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <form method="dialog" id="resetForm">
+      <h2 id="resetTitle">Reset all progress?</h2>
+
+      <p>
+        This will uncheck all 365 boxes on this device.
+        This action cannot be undone.
+      </p>
+
+      <div class="dialog-actions">
+        <button
+          class="secondary-btn"
+          type="button"
+          id="cancelResetBtn"
+        >
+          Keep progress
+        </button>
+
+        <button
+          id="confirmReset"
+          class="primary-btn danger-btn"
+          type="submit"
+          value="confirm"
+        >
+          Reset
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
